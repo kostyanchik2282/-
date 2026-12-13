@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Урааа! ❤️</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; }
+        body {
+            min-height: 100vh; overflow-x: hidden;
+            background: linear-gradient(135deg, #ff758f 0%, #ff9a9e 50%, #fecfef 100%);
+            display: flex; justify-content: center; align-items: center; position: relative;
+            padding: 20px 0;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.93); backdrop-filter: blur(10px);
+            border-radius: 30px; padding: 35px 28px; max-width: 450px; width: 90%;
+            text-align: center; box-shadow: 0 20px 50px rgba(217, 4, 41, 0.3); z-index: 10;
+            transition: all 0.4s ease;
+        }
+        
+        /* Пульсирующее фото вместо смайлика */
+        .pulse-photo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #ff4d6d;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+            display: inline-block;
+            animation: pulse 1.2s infinite;
+            margin-bottom: 15px;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        h1 { color: #d90429; font-size: 26px; margin-bottom: 12px; }
+        p { color: #590d22; font-size: 16px; line-height: 1.5; margin-bottom: 22px; }
+
+        .btn-main {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f); color: white; border: none;
+            padding: 15px 30px; font-size: 16px; font-weight: bold; border-radius: 50px;
+            cursor: pointer; box-shadow: 0 10px 20px rgba(255, 77, 109, 0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 5px;
+        }
+        .btn-main:hover { transform: translateY(-2px); box-shadow: 0 14px 25px rgba(255, 77, 109, 0.45); }
+
+        .hidden { display: none !important; }
+
+        /* Блок выбора дня и времени */
+        .picker-box {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #ffccd5;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .picker-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #d90429;
+            margin: 12px 0 8px;
+        }
+        .options-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+        .chip {
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 2px solid #ffccd5;
+            background: #fff0f3;
+            color: #590d22;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .chip.active {
+            background: #ff4d6d;
+            color: white;
+            border-color: #ff4d6d;
+            transform: scale(1.05);
+        }
+
+        /* Большая финальная надпись */
+        .love-banner {
+            margin-top: 20px;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .big-love-text {
+            font-size: 38px;
+            font-weight: 900;
+            color: #d90429;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            text-shadow: 0 5px 15px rgba(217, 4, 41, 0.25);
+            animation: pulse 1s infinite;
+            margin: 15px 0;
+        }
+        .chosen-info {
+            display: inline-block;
+            background: #fff0f3;
+            border: 2px solid #ff758f;
+            color: #590d22;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        /* Салют из сердечек */
+        .burst-heart {
+            position: fixed; font-size: 30px; pointer-events: none; z-index: 100;
+            animation: burst 1.6s ease-out forwards;
+        }
+        @keyframes burst {
+            0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1.6) rotate(var(--rot)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <img src="img/alex6.jpg" alt="Фото" class="pulse-photo">
+        
+        <div id="mainContent">
+            <h1>Ураура</h1>
+            <p>Я так щаслив ура ура ура мамочки родные </p>
+            <button class="btn-main" id="openPickerBtn" onclick="showPicker()">Выбрать время 🗓️</button>
+        </div>
+
+        <!-- Выбор дня недели и времени -->
+        <div id="pickerBox" class="picker-box hidden">
+            <div class="picker-title">1. Выбери день недели:</div>
+            <div class="options-grid" id="daysGrid">
+                <div class="chip" onclick="selectDay(this, 'Понедельник')">Пн</div>
+                <div class="chip" onclick="selectDay(this, 'Вторник')">Вт</div>
+                <div class="chip" onclick="selectDay(this, 'Среда')">Ср</div>
+                <div class="chip" onclick="selectDay(this, 'Четверг')">Чт</div>
+                <div class="chip" onclick="selectDay(this, 'Пятница')">Пт</div>
+                <div class="chip" onclick="selectDay(this, 'Суббота')">Сб</div>
+                <div class="chip" onclick="selectDay(this, 'Воскресенье')">Вс</div>
+            </div>
+
+            <div class="picker-title">2. Во сколько встречаемся?</div>
+            <div class="options-grid" id="timesGrid">
+                <div class="chip" onclick="selectTime(this, '15:00')">15:00</div>
+                <div class="chip" onclick="selectTime(this, '17:00')">17:00</div>
+                <div class="chip" onclick="selectTime(this, '18:30')">18:30</div>
+                <div class="chip" onclick="selectTime(this, '20:00')">20:00</div>
+            </div>
+
+            <div style="margin-top: 18px;">
+                <button class="btn-main" onclick="confirmDate()">Подтвердить выбор 💖</button>
+            </div>
+        </div>
+
+        <!-- Финальная большая надпись -->
+        <div id="loveResult" class="love-banner hidden">
+            <div class="chosen-info" id="chosenSummary"></div>
+            <div class="big-love-text">Я ТЕБЯ ЛЮБЛЮ КАКУЛЯ</div>
+            <p style="margin-bottom: 15px;">ЖдУ НАШЕЙ ВСТРЕЧЕ УРА МАМОЧКИ ЕМАЕ </p>
+            <button class="btn-main" onclick="firework()">Еще сердечек! 💖</button>
+        </div>
+    </div>
+
+    <script>
+        let chosenDay = "";
+        let chosenTime = "";
+
+        function showPicker() {
+            document.getElementById('openPickerBtn').classList.add('hidden');
+            document.getElementById('pickerBox').classList.remove('hidden');
+        }
+
+        function selectDay(el, day) {
+            document.querySelectorAll('#daysGrid .chip').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            chosenDay = day;
+        }
+
+        function selectTime(el, time) {
+            document.querySelectorAll('#timesGrid .chip').forEach(c => c.classList.remove('active'));
+            el.classList.add('active');
+            chosenTime = time;
+        }
+
+        function confirmDate() {
+            if (!chosenDay || !chosenTime) {
+                alert("Сашуля, выбери сначала и день, и время 😊");
+                return;
+            }
+            document.getElementById('mainContent').classList.add('hidden');
+            document.getElementById('pickerBox').classList.add('hidden');
+            
+            document.getElementById('chosenSummary').innerText = `Договорились: ${chosenDay} в ${chosenTime} ✨`;
+            document.getElementById('loveResult').classList.remove('hidden');
+
+            firework();
+            setTimeout(firework, 400);
+            setTimeout(firework, 800);
+        }
+
+        function firework() {
+            const icons = ['❤️', '💖', '💘', '💝', '💕', '🌹', '✨'];
+            for (let i = 0; i < 55; i++) {
+                const el = document.createElement('div');
+                el.className = 'burst-heart';
+                el.innerText = icons[Math.floor(Math.random() * icons.length)];
+                el.style.left = '50vw';
+                el.style.top = '50vh';
+                el.style.setProperty('--tx', (Math.random() - 0.5) * window.innerWidth * 1.3 + 'px');
+                el.style.setProperty('--ty', (Math.random() - 0.5) * window.innerHeight * 1.3 + 'px');
+                el.style.setProperty('--rot', (Math.random() * 360) + 'deg');
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1600);
+            }
+        }
+
+        window.onload = () => {
+            firework();
+            setTimeout(firework, 600);
+        };
+    </script>
+</body>
+</html>
